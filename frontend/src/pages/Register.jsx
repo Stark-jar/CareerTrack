@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/authService";
 
 function Register() {
-
     const navigate = useNavigate();
 
     const [fullName, setFullName] = useState("");
@@ -44,61 +43,110 @@ function Register() {
     return (
         <div className="auth-container">
 
-            <div className="auth-card">
+            <div className="auth-brand-panel">
+                <Link to="/" className="auth-brand-logo">
+                    CareerTrack<span>.</span>
+                </Link>
 
-                <h1>CareerTrack</h1>
+                <div className="auth-brand-content">
+                    <span className="auth-tagline">START YOUR JOURNEY</span>
 
-                <p className="auth-subtitle">
-                    Start managing your career journey today.
+                    <h1>
+                        Your next big
+                        <span> opportunity begins here.</span>
+                    </h1>
+
+                    <p>
+                        Create your account and bring all your job
+                        applications and career goals into one place.
+                    </p>
+
+                    <div className="auth-feature">
+                        <span>✓</span> One place for your applications
+                    </div>
+
+                    <div className="auth-feature">
+                        <span>✓</span> Monitor your interview journey
+                    </div>
+
+                    <div className="auth-feature">
+                        <span>✓</span> Take the next step in your career
+                    </div>
+                </div>
+
+                <p className="auth-brand-footer">
+                    © 2026 CareerTrack. Your career journey starts here.
                 </p>
+            </div>
 
-                <h2>Create Account</h2>
+            <div className="auth-form-panel">
+                <div className="auth-card">
 
-                <form onSubmit={handleRegister}>
+                    <div className="auth-mobile-logo">
+                        CareerTrack<span>.</span>
+                    </div>
 
-                    <label>Full Name</label>
+                    <span className="auth-welcome-label">GET STARTED</span>
 
-                    <input
-                        type="text"
-                        placeholder="Enter your full name"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        required
-                    />
+                    <h2>Create your account</h2>
 
-                    <label>Email Address</label>
+                    <p className="auth-subtitle">
+                        Join CareerTrack and organize your career journey.
+                    </p>
 
-                    <input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
+                    <form onSubmit={handleRegister}>
 
-                    <label>Password</label>
+                        <label>Full Name</label>
 
-                    <input
-                        type="password"
-                        placeholder="Create a password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        minLength={6}
-                        required
-                    />
+                        <input
+                            type="text"
+                            placeholder="Enter your full name"
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            required
+                        />
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? "Creating Account..." : "Sign Up"}
-                    </button>
+                        <label>Email Address</label>
 
-                </form>
+                        <input
+                            type="email"
+                            placeholder="you@example.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
 
-                {message && <p className="auth-message">{message}</p>}
+                        <label>Password</label>
 
-                <p className="auth-footer">
-                    Already have an account? <Link to="/login">Login</Link>
-                </p>
+                        <input
+                            type="password"
+                            placeholder="Create a password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            minLength={6}
+                            required
+                        />
 
+                        <button type="submit" disabled={loading}>
+                            {loading ? "Creating Account..." : "Create Account"}
+                        </button>
+
+                    </form>
+
+                    {message && (
+                        <p className="auth-message">{message}</p>
+                    )}
+
+                    <p className="auth-footer">
+                        Already have an account?
+                        <Link to="/login"> Sign In</Link>
+                    </p>
+
+                    <Link to="/" className="auth-back-home">
+                        ← Back to Home
+                    </Link>
+
+                </div>
             </div>
 
         </div>
